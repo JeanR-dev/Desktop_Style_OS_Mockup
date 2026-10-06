@@ -30,8 +30,8 @@ This repository contains a **Desktop-Style OS Mockup** developed for **CSOPESY (
 3. **OpenGL 3 & Windows Graphics Libraries** (`-lopengl32`, `-lgdi32`)
    * Hardware-accelerated rendering pipeline used by the Dear ImGui OpenGL3 backend (`imgui_impl_opengl3`).
 
-### Additional Required Library (To be added)
-* **`stb_image.h`** (to be placed in `dependencies/stb/` or `dependencies/`)
+### Additional Required Library
+* **`stb_image.h`** (`dependencies/stb/`)
   * **Purpose:** Single-file public domain image decoding library for loading external image formats (e.g. `.png`, `.jpg`) into OpenGL textures for desktop wallpapers and icon assets.
   * **Justification & Documentation:** Refer to the official [Dear ImGui Wiki: Image Loading and Displaying Examples](https://github.com/ocornut/imgui/wiki/Image-Loading-and-Displaying-Examples) for detailed instructions on integrating image textures into ImGui.
 
@@ -59,6 +59,7 @@ This repository contains a **Desktop-Style OS Mockup** developed for **CSOPESY (
    ├── dependencies/
    │   ├── glfw/            # GLFW headers and library files
    │   └── imgui/           # Dear ImGui core & backend source files
+   │   └── stb/             # Header-only image loader
    ├── src/                 # Project source code
    │   ├── core/            # System compositor logic
    │   ├── views/           # UI window screens (Desktop, Taskbar, Task Manager)
