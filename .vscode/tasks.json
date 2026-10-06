@@ -1,0 +1,81 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "type": "shell",
+            "label": "Build CSOPESY Desktop",
+            "command": "g++",
+            "args": [
+                "-std=c++17",
+                "-g",
+                "src/main.cpp",
+                "dependencies/imgui/imgui.cpp",
+                "dependencies/imgui/imgui_draw.cpp",
+                "dependencies/imgui/imgui_tables.cpp",
+                "dependencies/imgui/imgui_widgets.cpp",
+                "dependencies/imgui/imgui_demo.cpp",
+                "dependencies/imgui/backends/imgui_impl_glfw.cpp",
+                "dependencies/imgui/backends/imgui_impl_opengl3.cpp",
+                "-Isrc",
+                "-Idependencies/glfw/include",
+                "-Idependencies/imgui",
+                "-Idependencies/imgui/backends",
+                "-Ldependencies/glfw/lib",
+                "-lglfw3",
+                "-lopengl32",
+                "-lgdi32",
+                "-o",
+                "${workspaceFolder}/bin/app.exe"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": [
+                "$gcc"
+            ],
+            "group": {
+                "kind": "build",
+                "isDefault": false
+            }
+        },
+        {
+            "type": "cppbuild",
+            "label": "C/C++: g++.exe build active file",
+            "command": "C:\\msys64\\ucrt64\\bin\\g++.exe",
+            "args": [
+                "-fdiagnostics-color=always",
+                "-std=c++17",
+                "-g",
+                "${workspaceFolder}/src/main.cpp",
+                "${workspaceFolder}/dependencies/imgui/imgui.cpp",
+                "${workspaceFolder}/dependencies/imgui/imgui_draw.cpp",
+                "${workspaceFolder}/dependencies/imgui/imgui_tables.cpp",
+                "${workspaceFolder}/dependencies/imgui/imgui_widgets.cpp",
+                "${workspaceFolder}/dependencies/imgui/imgui_demo.cpp",
+                "${workspaceFolder}/dependencies/imgui/backends/imgui_impl_glfw.cpp",
+                "${workspaceFolder}/dependencies/imgui/backends/imgui_impl_opengl3.cpp",
+                "-I${workspaceFolder}/src",
+                "-I${workspaceFolder}/dependencies/glfw/include",
+                "-I${workspaceFolder}/dependencies/imgui",
+                "-I${workspaceFolder}/dependencies/imgui/backends",
+                "-L${workspaceFolder}/dependencies/glfw/lib",
+                "-lglfw3",
+                "-lopengl32",
+                "-lgdi32",
+                "-o",
+                "${workspaceFolder}/bin/app.exe"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": [
+                "$gcc"
+            ],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "detail": "Builds the complete GLFW and Dear ImGui application."
+        }
+    ]
+}
