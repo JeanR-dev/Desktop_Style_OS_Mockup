@@ -7,6 +7,7 @@
             "includePath": [
                 "${workspaceFolder}/**",
                 "${workspaceFolder}/dependencies/glfw/include",
+                "${workspaceFolder}/dependencies/stb",
                 "${workspaceFolder}/dependencies/imgui",
                 "${workspaceFolder}/dependencies/imgui/backends",
                 "C:/msys64/ucrt64/include"
