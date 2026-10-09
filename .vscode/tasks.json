@@ -11,6 +11,7 @@
                 "src/main.cpp",
                 "src/core/TextureLoader.cpp",
                 "src/views/DesktopView.cpp",
+                "src/views/TaskbarView.cpp",
                 "dependencies/imgui/imgui.cpp",
                 "dependencies/imgui/imgui_draw.cpp",
                 "dependencies/imgui/imgui_tables.cpp",

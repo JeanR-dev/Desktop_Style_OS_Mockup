@@ -14,6 +14,7 @@
 
 #include "core/TextureLoader.h"
 #include "views/DesktopView.h"
+#include "views/TaskbarView.h"
 
 #include <GLFW/glfw3.h> // Will drag system OpenGL headers
 
@@ -72,7 +73,18 @@ int main(int, char**)
     ImGui_ImplOpenGL3_Init(glsl_version);
 
     int texWidth = 0, texHeight = 0;
-    GLuint wallpaperId = TextureLoader::LoadTexture("../assets/windows_xp_wallpaper.jpg", texWidth, texHeight);
+    // Works whether launched from the project root or from bin/
+    const char* wallpaperPaths[] = { "assets/windows_xp_wallpaper.jpg", "../assets/windows_xp_wallpaper.jpg" };
+    GLuint wallpaperId = 0;
+    for (const char* path : wallpaperPaths) {
+        if (FILE* f = fopen(path, "rb")) {
+            fclose(f);
+            wallpaperId = TextureLoader::LoadTexture(path, texWidth, texHeight);
+            break;
+        }
+    }
+    if (wallpaperId == 0)
+        fprintf(stderr, "Error: wallpaper not found (run from the project root or bin/)\n");
 
     // Main loop
     while (!glfwWindowShouldClose(window))
@@ -91,6 +103,11 @@ int main(int, char**)
 
         // Base Layer Wallpaper
         DesktopView::Render(wallpaperId);
+
+        // Taskbar + Start menu
+        bool requestExit = false;
+        TaskbarView::Render(requestExit);
+        if (requestExit) glfwSetWindowShouldClose(window, GLFW_TRUE);
         
         // Rendering
         ImGui::Render();
