@@ -13,6 +13,8 @@
 #include <stdio.h>
 
 #include "core/TextureLoader.h"
+#include "views/BiosView.h"
+#include "views/BootView.h"
 #include "views/DesktopView.h"
 #include "views/TaskbarView.h"
 
@@ -86,6 +88,11 @@ int main(int, char**)
     if (wallpaperId == 0)
         fprintf(stderr, "Error: wallpaper not found (run from the project root or bin/)\n");
 
+    // Boot sequence variables
+    float bootElapsed = 0.0f;
+    constexpr float biosDuration = 5.0f;
+    constexpr float bootDuration = 3.0f;
+
     // Main loop
     while (!glfwWindowShouldClose(window))
     {
@@ -100,14 +107,25 @@ int main(int, char**)
         ImGui_ImplOpenGL3_NewFrame();
         ImGui_ImplGlfw_NewFrame();
         ImGui::NewFrame();
+        
+        bootElapsed += io.DeltaTime;
 
-        // Base Layer Wallpaper
-        DesktopView::Render(wallpaperId);
+        if (bootElapsed < biosDuration) {
+            // Bios Sequence
+            BiosView::Render(bootElapsed, biosDuration);
+        } else if (bootElapsed < biosDuration + bootDuration) {
+            // Boot Up Sequence
+            BootView::Render(bootElapsed - biosDuration, bootDuration);
+        } else {
+            // Base Layer Wallpaper
+            DesktopView::Render(wallpaperId);
 
-        // Taskbar + Start menu
-        bool requestExit = false;
-        TaskbarView::Render(requestExit);
-        if (requestExit) glfwSetWindowShouldClose(window, GLFW_TRUE);
+            bool requestExit = false;
+            // Taskbar + Start menu
+            TaskbarView::Render(requestExit);
+            if (requestExit)
+                glfwSetWindowShouldClose(window, GLFW_TRUE);
+        }
         
         // Rendering
         ImGui::Render();
