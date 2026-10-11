@@ -10,7 +10,8 @@ LDLIBS   := $(shell pkg-config --libs glfw3) -lGL
 BUILD := build
 TARGET := bin/app
 
-SRCS := src/main.cpp src/core/TextureLoader.cpp src/views/DesktopView.cpp src/views/TaskbarView.cpp \
+SRCS := src/main.cpp src/core/TextureLoader.cpp src/views/DesktopView.cpp src/views/TaskbarView.cpp src/views/BootView.cpp src/views/BiosView.cpp \
+        src/views/NotepadView.cpp src/views/TaskManagerView.cpp \
         dependencies/imgui/imgui.cpp dependencies/imgui/imgui_draw.cpp \
         dependencies/imgui/imgui_tables.cpp dependencies/imgui/imgui_widgets.cpp \
         dependencies/imgui/imgui_demo.cpp \

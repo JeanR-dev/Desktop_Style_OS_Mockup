@@ -76,7 +76,7 @@ This repository contains a **Desktop-Style OS Mockup** developed for **CSOPESY (
 Run the compilation command from the root project directory:
 
 ```bash
-g++ -std=c++17 -g src/main.cpp src/core/TextureLoader.cpp src/views/DesktopView.cpp src/views/TaskbarView.cpp src/views/BootView.cpp src/views/BiosView.cpp dependencies/imgui/imgui.cpp dependencies/imgui/imgui_draw.cpp dependencies/imgui/imgui_tables.cpp dependencies/imgui/imgui_widgets.cpp dependencies/imgui/imgui_demo.cpp dependencies/imgui/backends/imgui_impl_glfw.cpp dependencies/imgui/backends/imgui_impl_opengl3.cpp -Isrc -Idependencies/glfw/include -Idependencies/stb -Idependencies/imgui -Idependencies/imgui/backends -Ldependencies/glfw/lib -lglfw3 -lopengl32 -lgdi32 -o bin/app.exe
+g++ -std=c++17 -g src/main.cpp src/core/TextureLoader.cpp src/views/DesktopView.cpp src/views/TaskbarView.cpp src/views/BootView.cpp src/views/BiosView.cpp src/views/NotepadView.cpp src/views/TaskManagerView.cpp dependencies/imgui/imgui.cpp dependencies/imgui/imgui_draw.cpp dependencies/imgui/imgui_tables.cpp dependencies/imgui/imgui_widgets.cpp dependencies/imgui/imgui_demo.cpp dependencies/imgui/backends/imgui_impl_glfw.cpp dependencies/imgui/backends/imgui_impl_opengl3.cpp -Isrc -Idependencies/glfw/include -Idependencies/stb -Idependencies/imgui -Idependencies/imgui/backends -Ldependencies/glfw/lib -lglfw3 -lopengl32 -lgdi32 -o bin/app.exe
 ```
 
 ### 2. Build using VS Code
@@ -112,3 +112,13 @@ Execute the generated binary located in the `bin/` directory:
   * Contains 3 clickable icon buttons: 2 opening unique UI placeholder screens, and 1 launching the Task Manager.
 * **Task Manager:**
   * Windows-style Task Manager containing process list tables with CPU % and memory footprint monitoring.
+
+## Notepad and Task Manager
+
+Open either app from its taskbar button or the Start menu. Clicking its taskbar button again focuses the existing window. Both windows can be moved, resized, and closed.
+
+Notepad supports multiline editing and Clear with confirmation, with character and line counts. Notes persist when the window is reopened in the same session; they are not saved to disk.
+
+Task Manager displays a Processes table with dummy PID, CPU percentage, and memory values, plus totals. The Notepad process appears only while Notepad is open. These are simulated values, not host system measurements.
+
+The third application screen and launcher remain to be implemented.

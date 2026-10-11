@@ -1,7 +1,10 @@
 #include "TaskbarView.h"
+#include "NotepadView.h"
+#include "TaskManagerView.h"
 #include "imgui.h"
 #include <ctime>
 #include <cstdio>
+#include <cstring>
 
 namespace {
     // Windows XP "Luna" palette
@@ -65,6 +68,8 @@ namespace {
 }
 
 void TaskbarView::Render(bool& requestExit) {
+    NotepadView::Render();
+    TaskManagerView::Render();
     ImGuiViewport* vp = ImGui::GetMainViewport();
     const float fs = ImGui::GetFontSize();
     const float barH = fs * 2.3f;
@@ -125,6 +130,28 @@ void TaskbarView::Render(bool& requestExit) {
         ImVec2 cs = ImGui::CalcTextSize(c);
         float trayW = cs.x + fs * 2.5f;
         ImVec2 trayMin(bMax.x - trayW, barPos.y + 2);
+        auto appButton = [&](const char* id, const char* label, float x, bool running, bool notes) {
+            const ImVec2 pos(x, barPos.y + 3), size(fs * 10.5f, barH - 6);
+            if (pos.x + size.x > trayMin.x - 4) return false;
+            ImGui::SetCursorScreenPos(pos);
+            ImGui::InvisibleButton(id, size);
+            dl->AddRectFilled(pos, ImVec2(pos.x + size.x, pos.y + size.y),
+                running ? IM_COL32(15, 55, 150, 255) : ImGui::IsItemHovered() ? kBarHiLine : kBarTop, 3);
+            float ix = pos.x + fs * 0.5f, iy = pos.y + size.y * 0.2f;
+            dl->AddRectFilled(ImVec2(ix, iy), ImVec2(ix + fs, iy + size.y * 0.6f),
+                notes ? kWhite : IM_COL32(35, 210, 100, 255), 2);
+            if (notes) for (int line = 1; line <= 3; ++line)
+                dl->AddLine(ImVec2(ix + 2, iy + line * size.y * 0.13f), ImVec2(ix + fs - 2, iy + line * size.y * 0.13f), kBarBottom);
+            dl->AddText(ImVec2(ix + fs * 1.5f, pos.y + (size.y - fs) * 0.5f), kWhite, label);
+            if (running) dl->AddLine(ImVec2(pos.x + 3, pos.y + size.y - 2), ImVec2(pos.x + size.x - 3, pos.y + size.y - 2), kWhite, 2);
+            return ImGui::IsItemClicked();
+        };
+        if (appButton("##notepad", "Notepad", startMax.x + fs * 0.5f, NotepadView::IsOpen(), true)) {
+            NotepadView::Open(); g_startOpen = false;
+        }
+        if (appButton("##taskmanager", "Task Manager", startMax.x + fs * 11.5f, TaskManagerView::IsOpen(), false)) {
+            TaskManagerView::Open(); g_startOpen = false;
+        }
         dl->AddRectFilledMultiColor(trayMin, bMax, kTrayTop, kTrayTop, kTrayBot, kTrayBot);
         dl->AddLine(trayMin, ImVec2(trayMin.x, bMax.y), IM_COL32(10, 60, 150, 255), 1.0f);
         dl->AddCircleFilled(ImVec2(trayMin.x + fs * 0.9f, barPos.y + barH * 0.5f), fs * 0.3f, IM_COL32(230, 230, 240, 255));
@@ -177,7 +204,11 @@ void TaskbarView::Render(bool& requestExit) {
                 { dl->AddLine(ImVec2(mPos.x + fs, y + 2), ImVec2(mPos.x + half - fs, y + 2), IM_COL32(200, 200, 200, 255)); y += fs * 0.5f; }
             std::snprintf(id, sizeof(id), "##l%d", n);
             float h = e.bold ? rowH : smallH;
-            if (MenuRow(id, ImVec2(mPos.x, y), ImVec2(half, h), e.label, e.sub, e.bold, kText)) g_startOpen = false;
+            if (MenuRow(id, ImVec2(mPos.x, y), ImVec2(half, h), e.label, e.sub, e.bold, kText)) {
+                if (std::strcmp(e.label, "Notepad") == 0) NotepadView::Open();
+                if (std::strcmp(e.label, "Task Manager") == 0) TaskManagerView::Open();
+                g_startOpen = false;
+            }
             y += h; n++;
         }
         float allY = bodyBot - smallH - fs * 0.4f;

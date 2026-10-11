@@ -3,7 +3,7 @@
 
 class TaskbarView {
 public:
-    // Draws a Windows XP style taskbar (Start button, tray clock) and the static Start menu.
+    // Renders app windows, the XP taskbar with launchers/clock, and the Start menu.
     // Sets requestExit when "Turn Off Computer" is clicked.
     static void Render(bool& requestExit);
 };
