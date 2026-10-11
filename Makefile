@@ -11,7 +11,7 @@ BUILD := build
 TARGET := bin/app
 
 SRCS := src/main.cpp src/core/TextureLoader.cpp src/views/DesktopView.cpp src/views/TaskbarView.cpp src/views/BootView.cpp src/views/BiosView.cpp \
-        src/views/NotepadView.cpp src/views/TaskManagerView.cpp \
+        src/views/NotepadView.cpp src/views/TaskManagerView.cpp src/views/CalculatorView.cpp src/views/PaintView.cpp \
         dependencies/imgui/imgui.cpp dependencies/imgui/imgui_draw.cpp \
         dependencies/imgui/imgui_tables.cpp dependencies/imgui/imgui_widgets.cpp \
         dependencies/imgui/imgui_demo.cpp \
