@@ -1,10 +1,13 @@
 #include "TaskbarView.h"
 #include "NotepadView.h"
 #include "TaskManagerView.h"
+#include "CalculatorView.h"
+#include "PaintView.h"
 #include "imgui.h"
 #include <ctime>
 #include <cstdio>
 #include <cstring>
+#include <algorithm>
 
 namespace {
     // Windows XP "Luna" palette
@@ -69,6 +72,8 @@ namespace {
 
 void TaskbarView::Render(bool& requestExit) {
     NotepadView::Render();
+    CalculatorView::Render();
+    PaintView::Render();
     TaskManagerView::Render();
     ImGuiViewport* vp = ImGui::GetMainViewport();
     const float fs = ImGui::GetFontSize();
@@ -130,8 +135,9 @@ void TaskbarView::Render(bool& requestExit) {
         ImVec2 cs = ImGui::CalcTextSize(c);
         float trayW = cs.x + fs * 2.5f;
         ImVec2 trayMin(bMax.x - trayW, barPos.y + 2);
+        const float appWidth = std::min(fs * 10.5f, (trayMin.x - startMax.x - fs * 2.0f) / 4);
         auto appButton = [&](const char* id, const char* label, float x, bool running, bool notes) {
-            const ImVec2 pos(x, barPos.y + 3), size(fs * 10.5f, barH - 6);
+            const ImVec2 pos(x, barPos.y + 3), size(std::max(appWidth, fs * 2.5f), barH - 6);
             if (pos.x + size.x > trayMin.x - 4) return false;
             ImGui::SetCursorScreenPos(pos);
             ImGui::InvisibleButton(id, size);
@@ -142,15 +148,25 @@ void TaskbarView::Render(bool& requestExit) {
                 notes ? kWhite : IM_COL32(35, 210, 100, 255), 2);
             if (notes) for (int line = 1; line <= 3; ++line)
                 dl->AddLine(ImVec2(ix + 2, iy + line * size.y * 0.13f), ImVec2(ix + fs - 2, iy + line * size.y * 0.13f), kBarBottom);
-            dl->AddText(ImVec2(ix + fs * 1.5f, pos.y + (size.y - fs) * 0.5f), kWhite, label);
+            dl->PushClipRect(pos, ImVec2(pos.x + size.x, pos.y + size.y), true);
+            if (size.x >= ImGui::CalcTextSize(label).x + fs * 2.5f)
+                dl->AddText(ImVec2(ix + fs * 1.5f, pos.y + (size.y - fs) * 0.5f), kWhite, label);
+            dl->PopClipRect();
+            if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", label);
             if (running) dl->AddLine(ImVec2(pos.x + 3, pos.y + size.y - 2), ImVec2(pos.x + size.x - 3, pos.y + size.y - 2), kWhite, 2);
             return ImGui::IsItemClicked();
         };
         if (appButton("##notepad", "Notepad", startMax.x + fs * 0.5f, NotepadView::IsOpen(), true)) {
             NotepadView::Open(); g_startOpen = false;
         }
-        if (appButton("##taskmanager", "Task Manager", startMax.x + fs * 11.5f, TaskManagerView::IsOpen(), false)) {
+        if (appButton("##taskmanager", "Task Manager", startMax.x + fs * 0.5f + (appWidth + fs * 0.3f), TaskManagerView::IsOpen(), false)) {
             TaskManagerView::Open(); g_startOpen = false;
+        }
+        if (appButton("##calculator", "Calculator", startMax.x + fs * 0.5f + 2 * (appWidth + fs * 0.3f), CalculatorView::IsOpen(), false)) {
+            CalculatorView::Open(); g_startOpen = false;
+        }
+        if (appButton("##paint", "Paint", startMax.x + fs * 0.5f + 3 * (appWidth + fs * 0.3f), PaintView::IsOpen(), false)) {
+            PaintView::Open(); g_startOpen = false;
         }
         dl->AddRectFilledMultiColor(trayMin, bMax, kTrayTop, kTrayTop, kTrayBot, kTrayBot);
         dl->AddLine(trayMin, ImVec2(trayMin.x, bMax.y), IM_COL32(10, 60, 150, 255), 1.0f);

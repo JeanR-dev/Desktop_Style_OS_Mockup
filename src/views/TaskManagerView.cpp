@@ -1,5 +1,7 @@
 #include "TaskManagerView.h"
 #include "NotepadView.h"
+#include "CalculatorView.h"
+#include "PaintView.h"
 #include "imgui.h"
 #include <cfloat>
 
@@ -12,6 +14,8 @@ namespace {
         {"explorer.exe", 248, 0.8f, 32.0f},
         {"taskmgr.exe", 512, 0.6f, 18.2f},
         {"notepad.exe", 620, 0.1f, 8.4f},
+        {"calc.exe", 640, 0.1f, 6.2f},
+        {"paint.exe", 660, 0.5f, 24.0f},
     };
 }
 void TaskManagerView::Open() { open = true; focus = true; }
@@ -40,6 +44,8 @@ void TaskManagerView::Render() {
                     ImGui::TableHeadersRow();
                     for (const Process& p : processes) {
                         if (p.pid == 620 && !NotepadView::IsOpen()) continue;
+                        if (p.pid == 640 && !CalculatorView::IsOpen()) continue;
+                        if (p.pid == 660 && !PaintView::IsOpen()) continue;
                         ++count; cpu += p.cpu; memory += p.memory;
                         ImGui::TableNextRow();
                         ImGui::TableSetColumnIndex(0); ImGui::TextUnformatted(p.name);
